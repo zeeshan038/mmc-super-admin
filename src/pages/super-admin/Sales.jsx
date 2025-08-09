@@ -123,7 +123,7 @@ const Sales = () => {
     const doc = new jsPDF();
     
     // Add title based on selected type
-    let title = 'NEW-ALSHIFA PHARMACY';
+    let title = 'MAKKAH MEDICAL COMPLEX';
     if (selectedType === 'daily') {
       title = 'Daily Sales Report';
     } else if (selectedType === 'monthly') {

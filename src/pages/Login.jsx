@@ -17,19 +17,17 @@ const Login = () => {
       console.log("res" , response)
       if (response.data.status) {
         toast.success(response.data.msg);
-        toast.success("User loggedIn successfully!")
-        localStorage.setItem('token', response.data.token);
-        localStorage.setItem('role', response.data.role);
-        localStorage.setItem('id', response.data.id);
-        if (response.data.role === 'pharmacy') {
+        if (response.data.role === 'admin') {
+          toast.success("Admin logged in successfully!");
+          localStorage.setItem('token', response.data.token);
+          localStorage.setItem('role', response.data.role);
+          localStorage.setItem('id', response.data.id);
           navigate('/'); 
-        } else if (response.data.role === 'doctor') {
-          navigate('/doctor');
         } else {
-          toast.error('Access denied for this role.');
+          toast.error('Access denied. You are not an admin.');
         }
       } else {
-        console.error(response.data.msg);
+        toast.error(response.data.msg || 'Login failed.');
       }
     } catch (error) {
       toast.error(error.response?.data?.msg || 'An error occurred during login.');
@@ -58,7 +56,7 @@ const Login = () => {
           textAlign: 'center',
         }}
       >
-      NEW AL-SHIFA
+      MMC-ADMIN
       </h2>
       <Card
         title="Login"

@@ -5,6 +5,8 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 import Dashboard from './pages/super-admin/Dashboard'
 import AdminLayout from './components/AdminLayout'
+import ProtectedRoute from './components/ProtectedRoute'
+import Login from './pages/Login'
 import Sales from './pages/super-admin/Sales'
 import SalesReport from './pages/super-admin/SalesReport'
 import Patients from './pages/super-admin/Patients'
@@ -21,35 +23,66 @@ function App() {
   return (
     <div>
       <Routes>
-        {/* admin  */}
+        {/* Public Routes */}
+        <Route path='/login' element={<Login />} />
+        
+        {/* Protected Admin Routes */}
         <Route path='/' element={
-          <AdminLayout>
-            <Dashboard />
-          </AdminLayout>
+          <ProtectedRoute>
+            <AdminLayout>
+              <Dashboard />
+            </AdminLayout>
+          </ProtectedRoute>
         } />
         <Route path='/sales' element={
-          <AdminLayout>
-            <Sales />
-          </AdminLayout>
+          <ProtectedRoute>
+            <AdminLayout>
+              <Sales />
+            </AdminLayout>
+          </ProtectedRoute>
         } />
         <Route path='/sales-report' element={
-
-          <AdminLayout>
-            <SalesReport />
-          </AdminLayout>
-
+          <ProtectedRoute>
+            <AdminLayout>
+              <SalesReport />
+            </AdminLayout>
+          </ProtectedRoute>
         } />
-
         <Route path='/patients' element={
-          <AdminLayout>
-            <Patients />
-          </AdminLayout>
-
+          <ProtectedRoute>
+            <AdminLayout>
+              <Patients />
+            </AdminLayout>
+          </ProtectedRoute>
         } />
-        <Route path="/admin/patient/:id" element={<AdminLayout><SpecificPatient /></AdminLayout>} />
-        <Route path='/inventory' element={<AdminLayout><ViewInventory /></AdminLayout>} />
-        <Route path='/short-expirey' element={<AdminLayout><ShortExpirey /></AdminLayout>} />
-        <Route path='/expired' element={<AdminLayout><Expired /></AdminLayout>} />
+        <Route path="/admin/patient/:id" element={
+          <ProtectedRoute>
+            <AdminLayout>
+              <SpecificPatient />
+            </AdminLayout>
+          </ProtectedRoute>
+        } />
+        <Route path='/inventory' element={
+          <ProtectedRoute>
+            <AdminLayout>
+              <ViewInventory />
+            </AdminLayout>
+          </ProtectedRoute>
+        } />
+        <Route path='/short-expirey' element={
+          <ProtectedRoute>
+            <AdminLayout>
+              <ShortExpirey />
+            </AdminLayout>
+          </ProtectedRoute>
+        } />
+        <Route path='/expired' element={
+          <ProtectedRoute>
+            <AdminLayout>
+              <Expired />
+            </AdminLayout>
+          </ProtectedRoute>
+        } />
       </Routes>
       <Toaster />
     </div>
